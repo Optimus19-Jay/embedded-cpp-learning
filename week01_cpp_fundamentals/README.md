@@ -28,6 +28,10 @@ By the end of this week, the objectives are to:
 - Perform safe numeric conversion using strtof().
 - Handle conversion errors, floating-point overflow, and underflow.
 - Apply defensive input validation and error handling.
+- Integrate independently developed C++ modules.
+- Understand CMake target dependencies and static library reuse.
+- Implement error propagation between software modules.
+- Develop and test an end-to-end sensor data processing pipeline.
 
 ## Lessons
 
@@ -37,7 +41,7 @@ By the end of this week, the objectives are to:
 | Day 02 | Pointers, References and Pointer Safety | Completed |
 | Day 03 | Arrays and Fixed-Size Sensor Buffers | Completed |
 | Day 04 | C++ Strings and Safe Character Buffers | Completed |
-| Day 05 | To be defined | Not started |
+| Day 05 | Sensor Data Pipeline Integration | Completed |
 
 ## Concepts Practised
 
@@ -66,6 +70,10 @@ By the end of this week, the objectives are to:
 - Conversion end-pointer validation.
 - Scientific notation for floating-point values.
 - Floating-point range error handling using errno and ERANGE.
+- Error propagation between functions.
+- Reusing existing module interfaces.
+- Integrating parsing and fixed-size buffer operations.
+- Preserving buffer state when processing fails.
 
 ### Project Organization
 
@@ -76,6 +84,8 @@ By the end of this week, the objectives are to:
 - Lesson-level CMake configuration.
 - Organizing independent lesson modules.
 - Integrating lesson modules into the root CMake project.
+- Linking dependent static libraries using CMake.
+- Reusing existing libraries instead of duplicating implementation code.
 
 ### Testing and Validation
 
@@ -94,6 +104,9 @@ By the end of this week, the objectives are to:
 - Testing positive, negative, and zero temperature conversion.
 - Testing non-numeric input and trailing invalid characters.
 - Testing floating-point overflow and underflow.
+- Integration testing across multiple modules.
+- Testing error propagation and buffer preservation.
+- Testing valid and invalid messages when buffers are full or partially filled.
 
 ## Development Environment
 
@@ -111,16 +124,19 @@ The development environment and tool versions are documented in the root README.
 | Day 03 unit tests | 7 passed |
 | Day 04 implementation | Completed |
 | Day 04 unit tests | 18 passed |
+| Day 05 implementation | Completed |
+| Day 05 unit tests | 8 passed |
 | Normal build | Successful |
-| Total registered tests | 36 passed |
+| Total registered tests | 44 passed |
 | ASan and UBSan validation | Successful |
 
-AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan) validation was completed successfully for all 18 registered tests.
+AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan) validation was completed successfully for all 44 registered tests.
 
 Progress is tracked through the individual lesson directories. Each lesson has its own README documenting its requirements, implementation, architecture, and test coverage.
 
 ## Next Steps
 
-- Integrate the Day04 sensor message parser with the Day03 fixed-size SensorBuffer.
-- Build a small end-to-end sensor message processing application.
-- Continue with Day05 after completing the Day04 integration and Git workflow.
+- Review and consolidate the concepts learned throughout Week01.
+- Continue with Week02 and build on the C++ fundamentals established during this week.
+- Explore more advanced C++ features relevant to embedded software development.
+- Continue applying modular design, defensive programming, and automated testing in practical firmware-oriented exercises.
