@@ -23,6 +23,11 @@ By the end of this week, the objectives are to:
 - Use compiler warnings and sanitizers for validation.
 - Work with C-style arrays and `std::array` for fixed-size data storage.
 - Implement safe array indexing and fixed-size buffer operations.
+- Understand C-style strings and null termination.
+- Use string handling functions such as strlen() and strncmp().
+- Perform safe numeric conversion using strtof().
+- Handle conversion errors, floating-point overflow, and underflow.
+- Apply defensive input validation and error handling.
 
 ## Lessons
 
@@ -31,7 +36,7 @@ By the end of this week, the objectives are to:
 | Day 01 | Firmware Configuration Management | Completed |
 | Day 02 | Pointers, References and Pointer Safety | Completed |
 | Day 03 | Arrays and Fixed-Size Sensor Buffers | Completed |
-| Day 04 | To be defined | Not started |
+| Day 04 | C++ Strings and Safe Character Buffers | Completed |
 | Day 05 | To be defined | Not started |
 
 ## Concepts Practised
@@ -53,6 +58,14 @@ By the end of this week, the objectives are to:
 - Passing arrays and structures by reference and constant reference.
 - Output reference parameters.
 - Buffer capacity and boundary checks.
+- C-style strings and null termination ('\0').
+- String length calculation using std::strlen().
+- String prefix comparison using std::strncmp().
+- Pointer arithmetic and pointer-to-pointer parameters.
+- Numeric conversion using std::strtof().
+- Conversion end-pointer validation.
+- Scientific notation for floating-point values.
+- Floating-point range error handling using errno and ERANGE.
 
 ### Project Organization
 
@@ -62,6 +75,7 @@ By the end of this week, the objectives are to:
 - Executable linking.
 - Lesson-level CMake configuration.
 - Organizing independent lesson modules.
+- Integrating lesson modules into the root CMake project.
 
 ### Testing and Validation
 
@@ -76,6 +90,10 @@ By the end of this week, the objectives are to:
 - Testing buffer-full conditions.
 - Testing valid, unpopulated, and out-of-capacity indexes.
 - Verifying output parameters remain unchanged after failed operations.
+- Testing string length and prefix validation.
+- Testing positive, negative, and zero temperature conversion.
+- Testing non-numeric input and trailing invalid characters.
+- Testing floating-point overflow and underflow.
 
 ## Development Environment
 
@@ -91,8 +109,10 @@ The development environment and tool versions are documented in the root README.
 | Day 02 unit tests | 2 passed |
 | Day 03 implementation | Completed |
 | Day 03 unit tests | 7 passed |
+| Day 04 implementation | Completed |
+| Day 04 unit tests | 18 passed |
 | Normal build | Successful |
-| Total registered tests | 18 passed |
+| Total registered tests | 36 passed |
 | ASan and UBSan validation | Successful |
 
 AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan) validation was completed successfully for all 18 registered tests.
@@ -101,4 +121,6 @@ Progress is tracked through the individual lesson directories. Each lesson has i
 
 ## Next Steps
 
-Continue with Day 04 after completing the Day 03 documentation review and Git workflow.
+- Integrate the Day04 sensor message parser with the Day03 fixed-size SensorBuffer.
+- Build a small end-to-end sensor message processing application.
+- Continue with Day05 after completing the Day04 integration and Git workflow.
